@@ -75,7 +75,11 @@ The `cq-hedera` crate holds the registry and the mirror‑node client. The post�
 
 ## Run it
 
-You need Rust 1.93 or newer, and Git 2.30 or newer: this repository names its history with SHA‑256, not Git's default SHA‑1.
+You need:
+
+* Rust 1.93 or newer.
+* `protoc`, the Protocol Buffers compiler, which libsignal needs to build: `sudo apt install protobuf-compiler` on Debian or Ubuntu, `brew install protobuf` on macOS.
+* Git 2.30 or newer, because this repository names its history with SHA‑256 rather than Git's default SHA‑1.
 
 ```sh
 git clone https://github.com/ColdAI-org/quantum-safe-chat

@@ -14,6 +14,8 @@ jobs:
         with:
           components: clippy
       - uses: Swatinem/rust-cache@v2
+      # libsignal's post-quantum ratchet (SPQR) compiles its protobufs with protoc.
+      - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
       - run: cargo test --release --locked
       - run: cargo clippy --release --all-targets --locked -- -D warnings
       # Two devices, one post-quantum conversation, no server.
