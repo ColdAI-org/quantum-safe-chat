@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantum‑safe chat · the most secure post‑quantum messaging infrastructure</title>
+  <meta name="claude:search" content="Landing page for Quantum-safe chat, open-source post-quantum messaging infrastructure with hybrid ML-KEM-1024, three signature families and no servers. Dark, animated site with a lattice hero, a chat mock-up, a harvest-now-decrypt-later year slider, layer tabs, a hashgraph animation and a typed terminal. A project homepage, like a secure messenger product site.">
+  <meta name="description" content="Device-to-device messaging with hybrid ML-KEM-1024 at every layer, three signature families on every key, Signal's PQXDH and Triple Ratchet, and no servers. Handles on Hedera. Open source, by ColdAI.">
+  <meta property="og:title" content="Quantum‑safe chat">
+  <meta property="og:description" content="The most secure post‑quantum messaging infrastructure. No servers. Built on Hedera.">
+  <meta name="theme-color" content="#05080f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='18' rx='7' fill='%230e1830' stroke='%237fdbff' stroke-width='2'/%3E%3Cpath d='M10 24l-3 5 7-5' fill='%230e1830' stroke='%237fdbff' stroke-width='2'/%3E%3Ccircle cx='16' cy='15' r='3' fill='%23a78bfa'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .phone { position: relative; width: min(420px, 100%); margin-left: auto; border-radius: 34px; padding: 18px 18px 22px; background: rgba(10, 16, 32, .65);
+      border: 1px solid var(--line2); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 40px 120px -40px rgba(167, 139, 250, .45); }
+    .phone .head { display: flex; align-items: center; gap: 12px; padding: 4px 6px 16px; border-bottom: 1px solid var(--line); }
+    .phone .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #03263a; background: linear-gradient(135deg, var(--frost), var(--violet)); }
+    .phone .who b { display: block; font-size: 15.5px; }
+    .phone .who small { color: var(--mint); font: 12px var(--mono); }
+    .phone .body { display: flex; flex-direction: column; gap: 12px; padding: 18px 4px 6px; min-height: 360px; }
+    .msg { max-width: 82%; padding: 11px 15px; border-radius: 18px; font-size: 15px; opacity: 0; animation: msg 12s infinite; }
+    .msg small { display: block; margin-top: 5px; font: 11px var(--mono); color: var(--muted); }
+    .msg.in { background: #1a2640; border-bottom-left-radius: 6px; }
+    .msg.out { margin-left: auto; background: #0d4a66; border-bottom-right-radius: 6px; }
+    .msg.out small { color: #9ac5d9; }
+    .msg.sys { align-self: center; max-width: 100%; background: rgba(110, 231, 183, .08); border: 1px solid rgba(110, 231, 183, .3); color: #a7f3d0; font: 12px var(--mono); border-radius: 999px; padding: 7px 14px; }
+    @keyframes msg { 0% { opacity: 0; transform: translateY(10px) scale(.98); } 3%, 88% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; } }
+    .timeline { margin-top: 38px; padding: 28px; border-radius: var(--r); border: 1px solid var(--line); background: rgba(14, 23, 41, .6); }
+    .timeline input[type=range] { width: 100%; accent-color: var(--ice); margin: 18px 0 6px; }
+    .timeline .marks { display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--muted); }
+    .timeline .year { font: 700 46px/1 var(--display); }
+    .hn { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+    @media (max-width: 760px) { .hn { grid-template-columns: 1fr; } }
+    .hn .acct { border-radius: 18px; padding: 22px; border: 1px solid var(--line); background: rgba(7, 11, 21, .6); transition: all .5s; }
+    .hn .acct .v { font: 700 26px var(--display); margin: 10px 0 6px; transition: color .4s; }
+    .hn .acct p { margin: 0; color: var(--soft); font-size: 15px; }
+    .hn .acct .after { display: none; }
+    .broken .hn .weak { border-color: rgba(255, 122, 122, .6); background: rgba(255, 122, 122, .06); }
+    .broken .hn .weak .v { color: var(--rose); }
+    .broken .hn .strong { border-color: rgba(110, 231, 183, .6); background: rgba(110, 231, 183, .05); }
+    .broken .hn .strong .v { color: var(--mint); }
+    .broken .hn .before { display: none; }
+    .broken .hn .after { display: inline; }
+    .tabs { display: grid; grid-template-columns: 340px 1fr; gap: 22px; margin-top: 44px; }
+    @media (max-width: 880px) { .tabs { grid-template-columns: 1fr; } }
+    .tabs .list { display: grid; gap: 10px; align-content: start; }
+    .tabs button { all: unset; cursor: pointer; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); background: rgba(14, 23, 41, .55); display: flex; gap: 14px; align-items: center; transition: all .25s; }
+    .tabs button b { font: 700 17px var(--display); }
+    .tabs button span { font: 700 13px var(--mono); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(127, 219, 255, .12); color: var(--ice); flex: none; }
+    .tabs button[aria-selected=true] { border-color: var(--line2); background: rgba(127, 219, 255, .08); transform: translateX(6px); }
+    .tabs .panel { padding: 30px; border-radius: var(--r); border: 1px solid var(--line2); background: linear-gradient(180deg, rgba(18, 29, 52, .85), rgba(10, 16, 32, .85)); }
+    .tabs .panel h3 { font-size: 26px; margin-bottom: 8px; }
+    .tabs .panel p { color: var(--soft); }
+    .algo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .algo span { font: 600 12.5px var(--mono); padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line2); color: var(--frost); }
+    .hg { height: 380px; border-radius: var(--r); border: 1px solid var(--line); background: rgba(7, 11, 21, .8); position: relative; overflow: hidden; }
+    .hg canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .claim { margin-top: 22px; border-radius: 18px; border: 1px solid rgba(251, 191, 36, .4); background: rgba(251, 191, 36, .05); padding: 18px 20px; font: 13.5px/1.9 var(--mono); color: var(--soft); }
+    .claim b { color: #fde68a; }
+    .claim .ok { color: var(--mint); }
+  </style>
+</head>
+<body>
+  <div class="progress"></div>
+  <nav class="top">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="18" rx="7" fill="#0e1830" stroke="#7fdbff" stroke-width="2"/><path d="M10 24l-3 5 7-5" fill="#0e1830" stroke="#7fdbff" stroke-width="2"/><circle cx="16" cy="15" r="3" fill="#a78bfa"/></svg>
+      Quantum‑safe chat
+    </a>
+    <div class="links">
+      <a href="#threat">The threat</a><a href="#layers">The layers</a><a href="#secure">Why it is secure</a><a href="#servers">No servers</a><a href="#hedera">Hedera</a><a href="#run">Run it</a>
+    </div>
+    <a class="btn small" href="https://github.com/ColdAI-org/quantum-safe-chat">GitHub ↗</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <canvas class="lattice" data-accent="167,139,250" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Cold Quantum · open source</span>
+        <h1><span class="shine">Quantum‑safe</span><br>chat</h1>
+        <p class="sub">The most secure post‑quantum messaging infrastructure. Device to device, no servers, <b class="grad">ML‑KEM‑1024</b> at every layer and <b class="grad">three signature families</b> on every key. Built on Hedera.</p>
+        <div class="ctas">
+          <a class="btn primary" href="https://github.com/ColdAI-org/quantum-safe-chat">View on GitHub</a>
+          <a class="btn" href="#layers">See the layers ↓</a>
+        </div>
+        <div class="chips">
+          <span class="chip c1">ML‑KEM‑1024 · FIPS 203</span><span class="chip c2">ML‑DSA‑87 + SLH‑DSA</span><span class="chip c3">PQXDH · Triple Ratchet</span><span class="chip c4">Built on Hedera</span>
+        </div>
+      </div>
+      <div class="phone" data-reveal="scale" aria-label="A conversation, with what protects each message">
+        <div class="head"><div class="av">B</div><div class="who"><b>Bob</b><small>● direct · X25519 + ML‑KEM‑1024</small></div></div>
+        <div class="body">
+          <div class="msg sys" style="animation-delay:.2s">✓ Bob's device proved itself: Ed25519 + ML‑DSA‑87 + SLH‑DSA</div>
+          <div class="msg out" style="animation-delay:1.1s">hello Bob, no servers involved<small>PQXDH · signed three ways · sealed</small></div>
+          <div class="msg in" style="animation-delay:2.4s">hi Alice, straight from my device<small>Triple Ratchet · ML‑KEM‑1024 envelope</small></div>
+          <div class="msg out" style="animation-delay:3.7s">recorded today, unreadable later 🧊<small>fresh keys · sender hidden</small></div>
+          <div class="msg in" style="animation-delay:5s">even with a quantum computer?<small>4 hybrid layers</small></div>
+          <div class="msg out" style="animation-delay:6.3s">even then.<small>✓✓ delivered, device to device</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">SCROLL</div>
+  </header>
+
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span><b>FIPS 203</b> ML‑KEM‑1024</span><span><b>FIPS 204</b> ML‑DSA‑87</span><span><b>FIPS 205</b> SLH‑DSA</span><span><b>Signal</b> PQXDH · Triple Ratchet · SPQR</span><span><b>QUIC</b> TLS 1.3, PQ key exchange only</span><span><b>HQC‑256</b> code‑based third layer</span><span><b>XChaCha20‑Poly1305</b></span><span><b>Argon2id</b> backups</span><span><b>BEP 44</b> sealed DHT records</span><span><b>Hedera</b> Consensus Service</span>
+    <span><b>FIPS 203</b> ML‑KEM‑1024</span><span><b>FIPS 204</b> ML‑DSA‑87</span><span><b>FIPS 205</b> SLH‑DSA</span><span><b>Signal</b> PQXDH · Triple Ratchet · SPQR</span><span><b>QUIC</b> TLS 1.3, PQ key exchange only</span><span><b>HQC‑256</b> code‑based third layer</span><span><b>XChaCha20‑Poly1305</b></span><span><b>Argon2id</b> backups</span><span><b>BEP 44</b> sealed DHT records</span><span><b>Hedera</b> Consensus Service</span>
+  </div></div>
+
+  <section id="threat">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>The threat</span>
+      <h2 data-reveal>Harvest now.<br><span class="grad">Decrypt later.</span></h2>
+      <p class="lead" data-reveal>Anyone can record encrypted traffic today and keep it until a quantum computer can break the elliptic curves that protect almost every chat on the internet. Nobody knows the date. Drag the year.</p>
+      <div class="timeline" id="tl" data-reveal>
+        <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
+          <div><div class="mono muted" style="font-size:12px">A MESSAGE SENT TODAY, RECORDED, READ IN</div><div class="year grad" id="year">2026</div></div>
+          <div class="mono" style="font-size:13px;color:var(--rose)" id="qlabel">Q‑Day: not yet</div>
+        </div>
+        <input type="range" min="2026" max="2050" value="2026" id="range" aria-label="Year">
+        <div class="marks"><span>2026</span><span>Q‑Day: unknown</span><span>2050</span></div>
+        <div class="hn">
+          <div class="acct weak"><div class="mono muted" style="font-size:12px">A CLASSICAL END‑TO‑END CHAT · X25519 ONLY</div><div class="v">Sealed</div><p><span class="before">Safe for now: breaking X25519 is out of reach for classical computers.</span><span class="after">Shor's algorithm recovers the X25519 secrets from the recorded handshake. The archive opens.</span></p></div>
+          <div class="acct strong"><div class="mono muted" style="font-size:12px">QUANTUM‑SAFE CHAT · X25519 + ML‑KEM‑1024</div><div class="v">Sealed</div><p><span class="before">Every key exchange also runs ML‑KEM‑1024, at three separate layers.</span><span class="after">Breaking X25519 is not enough: ML‑KEM‑1024 still protects the connection, the envelope and the session.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="layers">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Defense in depth</span>
+      <h2 data-reveal>Four layers around<br><span class="grad">every message.</span></h2>
+      <p class="lead" data-reveal>Each layer is hybrid post‑quantum on its own. An attacker who records everything and breaks one layer still faces the others.</p>
+      <div class="tabs" data-tabs data-reveal>
+        <div class="list" role="tablist">
+          <button data-tab="l1" aria-selected="true"><span>1</span><b>Connection</b></button>
+          <button data-tab="l2"><span>2</span><b>Proof</b></button>
+          <button data-tab="l3"><span>3</span><b>Envelope</b></button>
+          <button data-tab="l4"><span>4</span><b>Session</b></button>
+        </div>
+        <div>
+          <div class="panel" data-panel="l1"><h3>QUIC + TLS 1.3, post‑quantum only</h3><p>Devices connect directly. TLS 1.3 offers and accepts only hybrid key exchanges, so a classical‑only client cannot even connect. With the HQC switch on, a code‑based KEM joins as a third, unrelated layer.</p><div class="algo"><span>X25519</span><span>ML‑KEM‑1024</span><span>+ HQC‑256</span><span>QUIC</span><span>TLS 1.3</span></div></div>
+          <div class="panel" data-panel="l2" hidden><h3>Proof by three signatures</h3><p>Certificates are throwaway; no certificate authority is trusted. Each side signs the TLS exporter with its device key, certified by its identity's root key. A device that is not your contact is refused.</p><div class="algo"><span>Ed25519</span><span>ML‑DSA‑87</span><span>SLH‑DSA‑SHA2‑256f</span><span>TLS exporter</span></div></div>
+          <div class="panel" data-panel="l3" hidden><h3>A sealed envelope that hides the sender</h3><p>Every message is sealed to the recipient device, with the sender's identity inside, and padded to a size bucket. Nothing on the network or in the DHT can tell who writes to whom.</p><div class="algo"><span>X25519</span><span>ML‑KEM‑1024</span><span>XChaCha20‑Poly1305</span><span>size buckets</span></div></div>
+          <div class="panel" data-panel="l4" hidden><h3>Signal's PQXDH and Triple Ratchet</h3><p>Through libsignal: PQXDH for the first contact, then the Double Ratchet with SPQR, an ML‑KEM ratchet. Prekey bundles and the first message also carry a hybrid signature, so even the handshake's authentication is post‑quantum. Fresh keys for every message; sessions heal after a compromise.</p><div class="algo"><span>PQXDH</span><span>ML‑KEM‑1024 prekeys</span><span>SPQR</span><span>AES‑256</span><span>HMAC‑SHA256</span></div></div>
+        </div>
+      </div>
+      <div class="figure" style="margin-top:48px" data-reveal="scale"><img src="assets/layers.svg" alt="A message inside four nested layers of hybrid post-quantum protection" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Identity</span>
+      <h2 data-reveal>Curves, lattices, hashes.<br><span class="grad">All three, every time.</span></h2>
+      <p class="lead" data-reveal>Your identity is a 256‑bit seed and 24 words. Its root key and every device key sign with three unrelated kinds of mathematics at once, and a signature counts only if all three verify. ML‑DSA counts only if two independent implementations agree.</p>
+      <div class="figure" style="margin-top:44px" data-reveal="scale"><img src="assets/signatures.svg" alt="Ed25519, ML-DSA-87 and SLH-DSA into an AND gate: a forgery is rejected even with the curve broken" loading="lazy"></div>
+      <div class="stats">
+        <div class="stat"><div class="n grad" data-count="3">0</div><div class="l">signature families, all required</div></div>
+        <div class="stat"><div class="n grad" data-count="54547">0</div><div class="l">bytes in one device signature</div></div>
+        <div class="stat"><div class="n grad" data-count="2">0</div><div class="l">ML‑DSA implementations must agree</div></div>
+        <div class="stat"><div class="n grad" data-count="256" data-suffix="‑bit">0</div><div class="l">seed, as 24 words</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="secure">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Why we call it the most secure</span>
+      <h2 data-reveal>Every claim is<br><span class="grad">checkable in the code.</span></h2>
+      <div class="grid g4" style="margin-top:46px" data-stagger>
+        <div class="card glow-border span2" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg></div><h3>Post‑quantum at every layer, not one</h3><p>The connection, the envelope and the session each use ML‑KEM‑1024 with X25519. Recording today and breaking one layer later is not enough.</p></div>
+        <div class="card" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Category 5</h3><p>ML‑KEM‑1024, ML‑DSA‑87, SLH‑DSA‑256 and HQC‑256: NIST's highest level.</p></div>
+        <div class="card" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5v14"/></svg></div><h3>Three signature families</h3><p>Curves, lattices and hashes on every identity and device key.</p></div>
+        <div class="card" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg></div><h3>Two ML‑DSA checks</h3><p>libcrux and RustCrypto must both accept a signature.</p></div>
+        <div class="card" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6z"/><path d="M4 20L20 4"/></svg></div><h3>The sender is hidden</h3><p>Sealed envelopes put who wrote inside the encryption.</p></div>
+        <div class="card" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h10v10H7z"/><path d="M3 3l18 18"/></svg></div><h3>No servers, no numbers</h3><p>Nothing to breach, subpoena or shut down. No phone number, no email.</p></div>
+        <div class="card" data-reveal><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 11-3-6.2"/><path d="M20 4v5h-5"/></svg></div><h3>Fresh keys, self‑healing</h3><p>The Triple Ratchet protects old messages and recovers after a compromise.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servers">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>No servers</span>
+      <h2 data-reveal>Straight from<br><span class="grad">device to device.</span></h2>
+      <div class="figure" style="margin-top:44px" data-reveal="scale"><img src="assets/message-flow.svg" alt="Find, connect, prove, seal, deliver" loading="lazy"></div>
+      <div class="grid g4" style="margin-top:22px" data-stagger>
+        <div class="card" data-reveal><h3>Sealed DHT records</h3><p>Each device publishes a sealed record in the public BitTorrent DHT under a key that rotates every hour. Only contacts can find or read it.</p></div>
+        <div class="card" data-reveal><h3>Knocks</h3><p>Behind routers, a sealed knock asks the contact to dial back while the caller keeps dialling, and both routers open.</p></div>
+        <div class="card" data-reveal><h3>The local network</h3><p>On the same Wi‑Fi, rotating beacons find contacts in about a second.</p></div>
+        <div class="card" data-reveal><h3>Bluetooth mesh</h3><p>The same sealed envelopes, hop by hop, with unlinkable recipient tags and a hop limit of seven.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hedera">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Built on Hedera</span>
+      <h2 data-reveal>Unique names,<br><span class="grad">no registrar to trust.</span></h2>
+      <div class="split" style="margin-top:40px">
+        <div class="hg" data-reveal="scale"><canvas class="hashgraph" aria-label="A hashgraph: nodes gossip events and reach final consensus"></canvas></div>
+        <div data-reveal>
+          <p class="lead" style="margin-top:0">A unique @handle is a claim on the <b>Hedera Consensus Service</b>, signed by the identity's three root keys. Hedera's consensus orders every claim, so the first valid claim wins. Every device downloads the claims from a public mirror node and checks all three signatures itself: nobody, ColdAI included, can forge or reassign a handle.</p>
+          <div class="claim">
+            <div><b>claim</b> @alice → account 3f9a…c1</div>
+            <div><b>topic</b> HCS · no admin key · no submit key</div>
+            <div><b>signed</b> Ed25519 <span class="ok">✓</span> ML‑DSA‑87 <span class="ok">✓</span> SLH‑DSA‑256s <span class="ok">✓</span></div>
+            <div><b>order</b> consensus timestamp · first valid claim wins</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="run">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Run it</span>
+      <h2 data-reveal>A post‑quantum conversation,<br><span class="grad">in about a second.</span></h2>
+      <p class="lead" data-reveal>Two devices create identities, connect over post‑quantum QUIC, prove themselves with three signature families, and talk through PQXDH and the Triple Ratchet in sealed envelopes.</p>
+      <p data-reveal><button class="btn small copy" data-copy="git clone https://github.com/ColdAI-org/quantum-safe-chat && cd quantum-safe-chat && cargo run --release -p hello-quantum">Copy</button>
+      <span class="muted" style="font-size:14px;margin-left:8px">Rust 1.93+ · Git 2.30+, the history is SHA‑256</span></p>
+      <div class="term" style="margin-top:26px" data-reveal="scale">
+        <div class="bar"><i></i><i></i><i></i><span>quantum-safe-chat</span></div>
+<pre data-type><span class="p">$</span> cargo run --release -p hello-quantum
+<span class="h">1. Identities: three signature families, all required</span>
+   Root keys sign with Ed25519 (64 B) + ML-DSA-87 (4,627 B) + SLH-DSA-SHA2-256s (29,792 B).
+   Each device key is certified by its root and signs with Ed25519 + ML-DSA-87 + SLH-DSA-SHA2-256f (49,856 B).
+<span class="h">3. Connect: QUIC and TLS 1.3 with post-quantum key exchange only</span>
+   No certificate authority: each side signs the TLS exporter with its device keys (the post-quantum hello).
+<span class="h">4. First message: PQXDH, a post-quantum signed handshake, a sealed envelope</span>
+   Bob reads: <span class="w">"hello Bob, no servers involved"</span>
+<span class="h">5. Replies: the Triple Ratchet (Double Ratchet + SPQR, an ML-KEM ratchet)</span>
+   Alice reads: <span class="w">"hi Alice, straight from my device"</span> (1,898 bytes on the wire)
+<span class="h">6. What an attacker gets</span>
+   Replaying the first message: <span class="ok">refused</span> (its ratchet keys are single-use).
+   Flipping one bit of a message: <span class="ok">refused</span> (authenticated encryption).
+   Opening an envelope addressed elsewhere: <span class="ok">refused</span> (sealed to one device and mailbox).
+<span class="ok">Done in 1.4 s.</span> Nothing left either device unencrypted, and no server was involved.</pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Honest limits</span>
+      <h2 data-reveal>What a direct design<br><span class="grad">cannot hide.</span></h2>
+      <div class="grid g3" style="margin-top:40px" data-stagger>
+        <div class="card" data-reveal><h3>Your IP address, to contacts</h3><p>A direct connection means the other device sees it, like on a phone call. Use a VPN if that matters.</p></div>
+        <div class="card" data-reveal><h3>That you use the DHT</h3><p>DHT nodes see a device publishing sealed records. They cannot read them or link them across hours.</p></div>
+        <div class="card" data-reveal><h3>Ed25519 on DHT records</h3><p>BEP 44 requires it. A quantum forger could misdirect a connection attempt, never read a message: the hello refuses strangers.</p></div>
+      </div>
+      <p class="muted" style="margin-top:26px" data-reveal>The building blocks are well known (libsignal, libcrux, RustCrypto, dalek, rustls with aws‑lc‑rs); how they are composed here has not had an external audit yet. The full threat model is in <a href="https://github.com/ColdAI-org/quantum-safe-chat/blob/main/docs/PROTOCOL.md">PROTOCOL.md</a>.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="card glow-border sister" data-reveal="scale">
+        <div>
+          <span class="eyebrow">The other half</span>
+          <h3 style="margin-top:12px">Quantum‑safe HBAR: money that moves only with ML‑DSA‑87 and LMS.</h3>
+          <p class="muted">The post‑quantum wallet of Cold Quantum, verified on Hedera, open source too.</p>
+        </div>
+        <a class="btn primary" href="https://coldai-org.github.io/quantum-safe-hbar/">Explore quantum‑safe HBAR →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 ColdAI LLC · <a href="https://github.com/ColdAI-org/quantum-safe-chat/blob/main/LICENSE">AGPL‑3.0</a> · part of <a href="https://coldai.org">Cold Quantum</a></span>
+      <span><a href="https://github.com/ColdAI-org/quantum-safe-chat">GitHub</a> · <a href="https://github.com/ColdAI-org/quantum-safe-chat/security/advisories/new">Report a vulnerability</a></span>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script>
+    // Harvest now, decrypt later: the year slider. Q-Day's date is unknown;
+    // the slider marks it at an arbitrary point for the illustration.
+    (() => {
+      const r = document.getElementById("range"), y = document.getElementById("year"), l = document.getElementById("qlabel"), tl = document.getElementById("tl");
+      const qday = 2038;
+      const set = () => {
+        y.textContent = r.value;
+        const broken = +r.value >= qday;
+        tl.classList.toggle("broken", broken);
+        l.textContent = broken ? "Q‑Day has come (date for illustration only)" : "Q‑Day: not yet";
+        tl.querySelectorAll(".v")[0].textContent = broken ? "Decrypted" : "Sealed";
+        tl.querySelectorAll(".v")[1].textContent = "Sealed";
+      };
+      r.addEventListener("input", set);
+      set();
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        new IntersectionObserver(([e], o) => {
+          if (!e.isIntersecting) return;
+          o.disconnect();
+          let v = 2026;
+          const t = setInterval(() => { v += 1; r.value = v; set(); if (v >= 2042) clearInterval(t); }, 90);
+        }, { threshold: .6 }).observe(tl);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+[package]
+name = "cq-p2p"
+description = "Cold Quantum peer-to-peer transport: QUIC with post-quantum TLS, hybrid peer authentication, serverless discovery"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+cq-core.workspace = true
+hqc-kem.workspace = true
+quinn = { version = "0.11", default-features = false, features = ["runtime-tokio", "rustls-aws-lc-rs", "log"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12", "logging", "prefer-post-quantum"] }
+rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs", "pem"] }
+mainline = "8"
+socket2 = { version = "0.6", features = ["all"] }
+tokio.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+hex.workspace = true
+zeroize.workspace = true
+ed25519-dalek.workspace = true
+x25519-dalek.workspace = true
+hmac.workspace = true
+sha2.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }

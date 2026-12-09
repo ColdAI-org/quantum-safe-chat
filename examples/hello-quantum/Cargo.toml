@@ -1,0 +1,16 @@
+[package]
+name = "hello-quantum"
+description = "Two devices, one post-quantum conversation, and nothing in between"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+cq-core.workspace = true
+cq-session.workspace = true
+cq-p2p.workspace = true
+tokio.workspace = true
+anyhow.workspace = true
+hex.workspace = true

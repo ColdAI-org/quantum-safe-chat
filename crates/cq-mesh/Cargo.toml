@@ -1,0 +1,13 @@
+[package]
+name = "cq-mesh"
+description = "Cold Quantum Bluetooth mesh protocol logic: framing, fragmentation, TTL relay, rotating tags"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+cq-core.workspace = true
+hmac.workspace = true
+sha2.workspace = true
+thiserror.workspace = true

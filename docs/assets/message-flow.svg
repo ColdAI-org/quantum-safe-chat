@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-labelledby="t d">
+  <title id="t">A message's journey</title>
+  <desc id="d">Alice's device finds Bob's through a sealed, rotating DHT record, connects with QUIC and TLS 1.3 restricted to X25519 plus ML-KEM-1024, proves both devices with three signatures, seals the Triple Ratchet message in an ML-KEM-1024 envelope, and delivers it; Bob's device acknowledges it.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1629"/><stop offset="1" stop-color="#070b15"/></linearGradient>
+    <path id="lane" d="M120 210 H 1160"/>
+    <symbol id="phone" viewBox="0 0 70 120">
+      <rect x="2" y="2" width="66" height="116" rx="14" fill="#0e1830" stroke="#7fdbff" stroke-width="2.5"/>
+      <rect x="10" y="16" width="50" height="78" rx="6" fill="#132241"/>
+      <circle cx="35" cy="106" r="4" fill="#7fdbff" fill-opacity=".6"/>
+    </symbol>
+  </defs>
+  <style>
+    .t { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+    .dash { stroke-dasharray: 4 10; animation: dash 1s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -28; } }
+        @keyframes g0 { 0%,6% { stroke-opacity: .25; fill-opacity: .02; } 10%,86% { stroke-opacity: 1; fill-opacity: .1; } 100% { stroke-opacity: .25; fill-opacity: .02; } }
+    @keyframes g1 { 0%,18% { stroke-opacity: .25; fill-opacity: .02; } 22%,86% { stroke-opacity: 1; fill-opacity: .1; } 100% { stroke-opacity: .25; fill-opacity: .02; } }
+    @keyframes g2 { 0%,30% { stroke-opacity: .25; fill-opacity: .02; } 34%,86% { stroke-opacity: 1; fill-opacity: .1; } 100% { stroke-opacity: .25; fill-opacity: .02; } }
+    @keyframes g3 { 0%,42% { stroke-opacity: .25; fill-opacity: .02; } 46%,86% { stroke-opacity: 1; fill-opacity: .1; } 100% { stroke-opacity: .25; fill-opacity: .02; } }
+    @keyframes g4 { 0%,54% { stroke-opacity: .25; fill-opacity: .02; } 58%,86% { stroke-opacity: 1; fill-opacity: .1; } 100% { stroke-opacity: .25; fill-opacity: .02; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="1280" height="400" rx="28" fill="url(#bg)"/>
+  <rect x=".5" y=".5" width="1279" height="399" rx="28" fill="none" stroke="#7fdbff" stroke-opacity=".16"/>
+  <text class="t" x="40" y="58" font-size="24" font-weight="800" fill="#e8eef7">A message's journey</text>
+  <text class="t" x="40" y="86" font-size="16" fill="#8c9bb5">From Alice's device to Bob's, with nothing in between that can read or link it.</text>
+  <use href="#lane" stroke="#7fdbff" stroke-opacity=".5" stroke-width="2" class="dash" fill="none"/>
+  <use href="#phone" x="62" y="160" width="58" height="100"/>
+  <text class="t" x="91" y="288" text-anchor="middle" font-size="15" font-weight="700" fill="#e8eef7">Alice</text>
+  <use href="#phone" x="1162" y="160" width="58" height="100"/>
+  <text class="t" x="1191" y="288" text-anchor="middle" font-size="15" font-weight="700" fill="#e8eef7">Bob</text>
+    <g>
+    <rect x="190" y="116" width="176" height="176" rx="16" fill="#7fdbff" stroke="#7fdbff" stroke-width="2" style="animation: g0 9.0s linear infinite"/>
+    <text class="m" x="278" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#7fdbff">STEP 1</text>
+    <text class="t" x="278" y="180" text-anchor="middle" font-size="22" font-weight="800" fill="#e8eef7">Find</text>
+    <text class="m" x="278" y="246" text-anchor="middle" font-size="12.5" fill="#cdd8e8">sealed DHT record</text>
+    <text class="m" x="278" y="266" text-anchor="middle" font-size="12.5" fill="#8c9bb5">new key every hour</text>
+  </g>
+  <g>
+    <rect x="374" y="116" width="176" height="176" rx="16" fill="#7fdbff" stroke="#7fdbff" stroke-width="2" style="animation: g1 9.0s linear infinite"/>
+    <text class="m" x="462" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#7fdbff">STEP 2</text>
+    <text class="t" x="462" y="180" text-anchor="middle" font-size="22" font-weight="800" fill="#e8eef7">Connect</text>
+    <text class="m" x="462" y="246" text-anchor="middle" font-size="12.5" fill="#cdd8e8">QUIC · TLS 1.3</text>
+    <text class="m" x="462" y="266" text-anchor="middle" font-size="12.5" fill="#8c9bb5">X25519+ML‑KEM‑1024</text>
+  </g>
+  <g>
+    <rect x="558" y="116" width="176" height="176" rx="16" fill="#a78bfa" stroke="#a78bfa" stroke-width="2" style="animation: g2 9.0s linear infinite"/>
+    <text class="m" x="646" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#a78bfa">STEP 3</text>
+    <text class="t" x="646" y="180" text-anchor="middle" font-size="22" font-weight="800" fill="#e8eef7">Prove</text>
+    <text class="m" x="646" y="246" text-anchor="middle" font-size="12.5" fill="#cdd8e8">hello signed</text>
+    <text class="m" x="646" y="266" text-anchor="middle" font-size="12.5" fill="#8c9bb5">by 3 signature kinds</text>
+  </g>
+  <g>
+    <rect x="742" y="116" width="176" height="176" rx="16" fill="#6ee7b7" stroke="#6ee7b7" stroke-width="2" style="animation: g3 9.0s linear infinite"/>
+    <text class="m" x="830" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#6ee7b7">STEP 4</text>
+    <text class="t" x="830" y="180" text-anchor="middle" font-size="22" font-weight="800" fill="#e8eef7">Seal</text>
+    <text class="m" x="830" y="246" text-anchor="middle" font-size="12.5" fill="#cdd8e8">Triple Ratchet in</text>
+    <text class="m" x="830" y="266" text-anchor="middle" font-size="12.5" fill="#8c9bb5">ML‑KEM‑1024 envelope</text>
+  </g>
+  <g>
+    <rect x="926" y="116" width="176" height="176" rx="16" fill="#fbbf24" stroke="#fbbf24" stroke-width="2" style="animation: g4 9.0s linear infinite"/>
+    <text class="m" x="1014" y="148" text-anchor="middle" font-size="13" font-weight="700" fill="#fbbf24">STEP 5</text>
+    <text class="t" x="1014" y="180" text-anchor="middle" font-size="22" font-weight="800" fill="#e8eef7">Deliver</text>
+    <text class="m" x="1014" y="246" text-anchor="middle" font-size="12.5" fill="#cdd8e8">Bob acknowledges</text>
+    <text class="m" x="1014" y="266" text-anchor="middle" font-size="12.5" fill="#8c9bb5">outbox keeps it</text>
+  </g>
+  <g>
+    <animateMotion dur="9.0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.66;1" calcMode="linear"><mpath href="#lane"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.03;0.64;0.7;1" dur="9.0s" repeatCount="indefinite"/>
+    <circle r="15" fill="#7fdbff" fill-opacity=".25"/>
+    <rect x="-9" y="-6" width="18" height="14" rx="3" fill="#b8f1ff"/>
+    <path d="M-5 -6 v-3 a5 5 0 0 1 10 0 v3" fill="none" stroke="#b8f1ff" stroke-width="2.4"/>
+  </g>
+  <text class="m" x="640" y="340" text-anchor="middle" font-size="13" fill="#8c9bb5">No server, no phone number, no certificate authority. The DHT and the network see sealed bytes only.</text>
+</svg>

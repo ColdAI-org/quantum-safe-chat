@@ -1,0 +1,16 @@
+[package]
+name = "cq-tokens"
+description = "Cold Quantum anonymous tokens: RFC 9474 blind RSA for sign-ups, sends, reply tokens and Pro passes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+cq-core.workspace = true
+blind-rsa-signatures.workspace = true
+sha2.workspace = true
+serde.workspace = true
+base64.workspace = true
+thiserror.workspace = true
+hex.workspace = true

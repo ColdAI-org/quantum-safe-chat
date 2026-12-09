@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-labelledby="t d">
+  <title id="t">Three signature families, all required</title>
+  <desc id="d">Identity and device keys sign with Ed25519, ML-DSA-87 and SLH-DSA together, and a signature is valid only if all three verify. Breaking the elliptic curve with a quantum computer is not enough to forge one.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1629"/><stop offset="1" stop-color="#070b15"/></linearGradient></defs>
+  <style>
+    .t { font-family: 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+    .dash { stroke-dasharray: 4 8; animation: dash 1s linear infinite; }
+    .vbox { animation: vbox 7s linear infinite; }
+    .vok { animation: vok 7s linear infinite; }
+    .vbad { animation: vbad 7s linear infinite; }
+    .gate { animation: gate 7s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -24; } }
+    @keyframes vbox { 0%,30% { stroke: #7fdbff; } 34%,88% { stroke: #ff7a7a; } 100% { stroke: #7fdbff; } }
+    @keyframes vok { 0%,30% { opacity: 1; } 32%,90% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes vbad { 0%,31% { opacity: 0; } 34%,88% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes gate { 0%,40% { opacity: .3; } 46%,88% { opacity: 1; } 100% { opacity: .3; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect width="1280" height="440" rx="28" fill="url(#bg)"/>
+  <rect x=".5" y=".5" width="1279" height="439" rx="28" fill="none" stroke="#7fdbff" stroke-opacity=".16"/>
+  <text class="t" x="40" y="58" font-size="24" font-weight="800" fill="#e8eef7">Three signature families, all required</text>
+  <text class="t" x="40" y="86" font-size="16" fill="#8c9bb5">Every identity and device key signs with curves, lattices and hashes at once. A forgery has to break all three.</text>
+    <g class="victim">
+    <rect x="70" y="130" width="260" height="170" rx="18" fill="#0b1324" stroke="#7fdbff" stroke-width="2" class="vbox"/>
+    <text class="t" x="90" y="170" font-size="22" font-weight="800" fill="#7fdbff">Ed25519</text>
+    <text class="m" x="90" y="198" font-size="13.5" fill="#cdd8e8">elliptic curves</text>
+    <text class="m" x="90" y="222" font-size="12.5" fill="#8c9bb5">64‑byte signature</text>
+    <g class="vok"><circle cx="296" cy="270" r="14" fill="#7fdbff"/><path d="M289 270 l5 5 l9 -10" fill="none" stroke="#06101f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="vbad" opacity="0"><circle cx="296" cy="270" r="14" fill="#ff7a7a"/><path d="M289 263 l14 14 M303 263 l-14 14" stroke="#06101f" stroke-width="3" stroke-linecap="round"/><text class="m" x="90" y="275" font-size="13" font-weight="700" fill="#ffb4b4">broken by Shor</text></g>
+    <path d="M200 300 V 356 H 960" stroke="#7fdbff" stroke-opacity=".6" stroke-width="2" fill="none" class="dash"/>
+  </g>
+  <g>
+    <rect x="360" y="130" width="260" height="170" rx="18" fill="#0b1324" stroke="#a78bfa" stroke-width="2" class=""/>
+    <text class="t" x="380" y="170" font-size="22" font-weight="800" fill="#a78bfa">ML‑DSA‑87</text>
+    <text class="m" x="380" y="198" font-size="13.5" fill="#cdd8e8">module lattices · FIPS 204</text>
+    <text class="m" x="380" y="222" font-size="12.5" fill="#8c9bb5">4,627‑byte signature</text>
+    <g class=""><circle cx="586" cy="270" r="14" fill="#a78bfa"/><path d="M579 270 l5 5 l9 -10" fill="none" stroke="#06101f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    
+    <path d="M490 300 V 356 H 960" stroke="#a78bfa" stroke-opacity=".6" stroke-width="2" fill="none" class="dash"/>
+  </g>
+  <g>
+    <rect x="650" y="130" width="260" height="170" rx="18" fill="#0b1324" stroke="#6ee7b7" stroke-width="2" class=""/>
+    <text class="t" x="670" y="170" font-size="22" font-weight="800" fill="#6ee7b7">SLH‑DSA‑SHA2‑256</text>
+    <text class="m" x="670" y="198" font-size="13.5" fill="#cdd8e8">hash functions · FIPS 205</text>
+    <text class="m" x="670" y="222" font-size="12.5" fill="#8c9bb5">29,792 / 49,856‑byte signature</text>
+    <g class=""><circle cx="876" cy="270" r="14" fill="#6ee7b7"/><path d="M869 270 l5 5 l9 -10" fill="none" stroke="#06101f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    
+    <path d="M780 300 V 356 H 960" stroke="#6ee7b7" stroke-opacity=".6" stroke-width="2" fill="none" class="dash"/>
+  </g>
+  <g transform="translate(960 316)">
+    <path d="M0 0 h56 a40 40 0 0 1 0 80 h-56z" fill="#0b1324" stroke="#e8eef7" stroke-width="2.5"/>
+    <text class="m" x="44" y="47" text-anchor="middle" font-size="18" font-weight="800" fill="#e8eef7">AND</text>
+    <path d="M96 40 H 118" stroke="#e8eef7" stroke-width="2.5"/>
+  </g>
+  <g class="gate">
+    <rect x="1078" y="322" width="172" height="68" rx="14" fill="#6ee7b7" fill-opacity=".12" stroke="#6ee7b7" stroke-width="2"/>
+    <text class="t" x="1164" y="351" text-anchor="middle" font-size="16" font-weight="800" fill="#a7f3d0">forgery</text>
+    <text class="t" x="1164" y="373" text-anchor="middle" font-size="16" font-weight="800" fill="#a7f3d0">rejected</text>
+  </g>
+  <text class="m" x="70" y="412" font-size="13" fill="#8c9bb5">ML‑DSA signatures count only when libcrux and RustCrypto both accept them: two independent implementations.</text>
+</svg>
